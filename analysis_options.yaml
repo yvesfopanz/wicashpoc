@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  plugins:
+    - custom_lint
+  errors:
+    invalid_annotation_target: ignore
+  exclude:
+    - '**/*.freezed.dart'
+    - '**/*.g.dart'
+
+linter:
+  rules:
+    require_trailing_commas: true
+    avoid_print: true
+    prefer_single_quotes: false
+
+    # if value assigned as default then remove that line
+    avoid_redundant_argument_values: true
+
+    # If value in constructor is unused then remove that
+    avoid_unused_constructor_parameters: true
+
+formatter:
+  trailing_commas: preserve

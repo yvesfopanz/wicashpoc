@@ -1,0 +1,67 @@
+name: wi_cash
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.3.3
+  flutter_svg: ^2.2.3
+  pinput: ^6.0.1
+  flutter_switch: ^0.3.2
+  syncfusion_flutter_signaturepad: ^31.2.18
+  
+  # State Management
+  flutter_riverpod: ^3.0.3
+  riverpod_annotation: ^3.0.3
+  json_annotation: ^4.9.0
+
+  # Camera
+  camera: ^0.11.3
+
+  # Path Manager
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  dio: ^5.9.0
+  logger: ^2.6.2
+  flutter_secure_storage: ^10.0.0
+  shared_preferences: ^2.5.4
+  uuid: ^4.5.2
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  custom_lint: ^0.8.0
+  flutter_launcher_icons: ^0.14.4
+  build_runner: ^2.7.1
+  riverpod_generator: ^3.0.3
+  riverpod_lint: ^3.0.3
+  json_serializable: ^6.11.2
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo.png"
+  min_sdk_android: 21
+
+flutter:
+
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/
+    - assets/icons/
+    - assets/images/
