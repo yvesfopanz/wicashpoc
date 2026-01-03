@@ -8,4 +8,5 @@ export 'src/fund_transfer_service.dart';
 export 'src/pci_info_service.dart';
 export 'src/physical_card_service.dart';
 export 'src/physical_cards.dart';
+export 'src/selected_card.dart';
 export 'src/update_status_service.dart';

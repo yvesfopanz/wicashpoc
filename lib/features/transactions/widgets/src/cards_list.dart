@@ -14,9 +14,13 @@ class CardsList extends ConsumerWidget with AppContextMixin {
     final balanceState = ref.watch(cardBalanceServiceProvider);
     final physicalCardsState = ref.watch(physicalCardsProvider);
 
+    final designAsync = ref.watch(cardDesignProvider);
+
     // 2. Prepare Data
     final virtualData = cardRequestAsync.value;
     final physicalCards = physicalCardsState.value ?? [];
+
+    final currentVirtualDesign = designAsync.value ?? CardType.premium;
 
     final bool hasVirtual = virtualData != null;
     final List<CardsModel> displayList = [];
@@ -32,6 +36,7 @@ class CardsList extends ConsumerWidget with AppContextMixin {
           cardType: 'Virtual',
           amount: balance.toStringAsFixed(2),
           cardNumber: '**** $last4',
+          type: currentVirtualDesign,
         ),
       );
     }
@@ -49,6 +54,7 @@ class CardsList extends ConsumerWidget with AppContextMixin {
           cardType: 'Physical',
           amount: pCard.balance.toStringAsFixed(2),
           cardNumber: '**** $last4',
+          type: CardType.gold,
         ),
       );
     }
@@ -71,9 +77,9 @@ class CardsList extends ConsumerWidget with AppContextMixin {
                 height: c.sizes.height(context) * 0.18,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(c.sizes.radius20),
-                  border: Border.all(color: AppColors.primary, width: 1, style: BorderStyle.solid),
+                  border: Border.all(color: AppColors.primary),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

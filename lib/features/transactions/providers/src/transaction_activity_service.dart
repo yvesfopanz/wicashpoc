@@ -9,7 +9,7 @@ import 'package:wi_cash/features/transactions/transactions.dart';
 
 part 'transaction_activity_service.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class TransactionActivityService extends _$TransactionActivityService {
   @override
   FutureOr<TransactionActivityResponse?> build() async {
@@ -19,14 +19,13 @@ class TransactionActivityService extends _$TransactionActivityService {
   /// Fetch transaction history
   /// [startDate] format: DD-MM-YYYY
   /// [endDate] format: DD-MM-YYYY
-  Future<void> getTransactionHistory({
+  /// Returns the response object so it can be used for aggregation
+  Future<TransactionActivityResponse?> getTransactionHistory({
     required int accountId,
     required String startDate,
     required String endDate,
     int numberOfTrans = 100,
   }) async {
-    state = const AsyncLoading();
-
     try {
       final dio = ref.read(networkServiceProvider());
       final String uuid = const Uuid().v4();
@@ -48,7 +47,6 @@ class TransactionActivityService extends _$TransactionActivityService {
 
       final response = await dio.get(
         'run/mastergetalltransactions',
-        // ✅ GET Request uses queryParameters
         queryParameters: requestModel.toJson(),
         options: Options(
           contentType: 'application/json-patch+json',
@@ -73,7 +71,7 @@ class TransactionActivityService extends _$TransactionActivityService {
       }
 
       if (kDebugMode) {
-        print("✅ Transaction History Response: ${jsonMap.toString()}");
+        print("✅ Transaction History Response for Account $accountId: ${jsonMap.toString()}");
       }
 
       if (jsonMap.containsKey('error')) {
@@ -81,12 +79,16 @@ class TransactionActivityService extends _$TransactionActivityService {
       }
 
       final result = TransactionActivityResponse.fromJson(jsonMap);
+
       state = AsyncData(result);
+
+      return result;
     } catch (e, stack) {
       if (kDebugMode) {
-        print("❌ Transaction History Error: $e");
+        print("❌ Transaction History Error for Account $accountId: $e");
       }
       state = AsyncError(e, stack);
+      return null;
     }
   }
 }

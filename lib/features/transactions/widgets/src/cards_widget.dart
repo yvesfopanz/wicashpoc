@@ -37,7 +37,8 @@ class CardsWidget extends StatelessWidget with AppContextMixin {
             separatorBuilder: (context, index) => SizedBox(width: 10),
             itemBuilder: (context, index) {
               final item = cards[index];
-              final bool isPhysical = item.cardType == 'Physical';
+              final bool isGold = item.type == CardType.gold;
+              final bool isPlatinum = item.type == CardType.platinum;
 
               return GestureDetector(
                 onTap: () => onCardTap(index),
@@ -45,15 +46,15 @@ class CardsWidget extends StatelessWidget with AppContextMixin {
                   width: 140,
                   padding: c.paddings.all14,
                   decoration: BoxDecoration(
-                    color: item.cardType == CardType.gold
+                    color: isGold
                         ? null
-                        : item.cardType == CardType.platinum
-                        ? Color(0xFF363C42)
+                        : isPlatinum
+                        ? const Color(0xFF363C42)
                         : AppColors.black,
-                    gradient: isPhysical || item.cardType == CardType.gold
+                    gradient: isGold
                         ? RadialGradient(
                             focalRadius: 2,
-                            radius: 0.4,
+                            radius: 0.6,
                             colors: [
                               Color(0xffFFE000).withValues(alpha: 0.99),
                               Color(0xffEFB000),

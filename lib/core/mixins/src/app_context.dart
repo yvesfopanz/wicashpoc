@@ -1,4 +1,4 @@
-import 'package:wi_cash/core/providers/src/app_context.dart';
+import 'package:wi_cash/core/values/app_context.dart';
 
 mixin AppContextMixin {
   AppContext get c => AppContext.current;

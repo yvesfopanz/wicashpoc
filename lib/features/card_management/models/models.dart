@@ -2,6 +2,7 @@ library;
 
 export 'src/card_balance_request_model.dart';
 export 'src/card_balance_response_model.dart';
+export 'src/card_failures.dart';
 export 'src/card_fund_transfer_request.dart';
 export 'src/card_fund_transfer_response.dart';
 export 'src/card_mobile_phone.dart';

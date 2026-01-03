@@ -120,8 +120,7 @@ class _CCurrencyInputFieldState extends State<CCurrencyInputField> with AppConte
           mainAxisSize: MainAxisSize.min,
           children: [
             // Dollar sign
-            //Text('\$', style: (widget.textStyle ?? defaultTextStyle).copyWith(color: textColor)),
-			Text('CFA', style: (widget.textStyle ?? defaultTextStyle).copyWith(color: textColor)),
+            Text('\$', style: (widget.textStyle ?? defaultTextStyle).copyWith(color: textColor)),
             // Input field
             Flexible(
               child: IntrinsicWidth(

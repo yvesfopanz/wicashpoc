@@ -12,18 +12,24 @@ class CardDetailsPage extends StatelessWidget with AppContextMixin {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// Header Section
-          Padding(
-            padding: c.paddings.horizontal16,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  AppStrings.cards,
-                  style: boldStyle.copyWith(color: AppColors.white, fontSize: c.sizes.fontSize18),
-                ),
-                AddCardButton(),
-              ],
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              BackButton(
+                color: AppColors.white,
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+              Text(
+                AppStrings.cards,
+                style: boldStyle.copyWith(color: AppColors.white, fontSize: c.sizes.fontSize18),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: AddCardButton(),
+              ),
+            ],
           ),
           SizedBox(height: c.sizes.height(context) * 0.03),
 
@@ -39,6 +45,10 @@ class CardDetailsPage extends StatelessWidget with AppContextMixin {
                     CardContent(),
                     SizedBox(height: c.sizes.height(context) * 0.03),
                     ActionButtonsContent(),
+
+                    /// Card Transactions History
+                    SizedBox(height: c.sizes.height(context) * 0.03),
+                    const CardSpecificTransactions(),
                   ],
                 ),
               ),

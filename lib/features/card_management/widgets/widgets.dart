@@ -8,6 +8,7 @@ export 'src/card_back_side.dart';
 export 'src/card_content.dart';
 export 'src/card_front_side.dart';
 export 'src/card_placeholder.dart';
+export 'src/card_specific_transactions.dart';
 export 'src/front_side_content.dart';
 export 'src/no_transactions_placeholder.dart';
 export 'src/total_balance_box.dart';

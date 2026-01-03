@@ -13,24 +13,27 @@ class AllTransactionsPage extends StatelessWidget with AppContextMixin {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ///
-          Padding(
-            padding: c.paddings.horizontal16,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    PImageWidget(height: 44, width: 44),
-                    SizedBox(width: c.sizes.spacing12),
-                    Text(
-                      '${AppStrings.hello}, Yves',
-                      style: boldStyle.copyWith(color: AppColors.white, fontSize: c.sizes.fontSize18),
-                    ),
-                  ],
-                ),
-                AppAssets.notificationSvg,
-              ],
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  BackButton(
+                    color: AppColors.white,
+                  ),
+                  PImageWidget(height: 44, width: 44),
+                  SizedBox(width: c.sizes.spacing12),
+                  Text(
+                    '${AppStrings.hello}, Yves',
+                    style: boldStyle.copyWith(color: AppColors.white, fontSize: c.sizes.fontSize18),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: AppAssets.notificationSvg,
+              ),
+            ],
           ),
           SizedBox(height: c.sizes.height(context) * 0.03),
 
@@ -49,37 +52,6 @@ class AllTransactionsPage extends StatelessWidget with AppContextMixin {
                     ///
                     CardsList(),
                     SizedBox(height: c.sizes.height(context) * 0.02),
-
-                    // ///
-                    // Builder(
-                    //   builder: (context) {
-                    //     List<CardFinanceModel> financeItems = [
-                    //       CardFinanceModel(icon: AppIcons.star, iconBgColor: AppColors.primary, text: AppStrings.myBonus),
-                    //       CardFinanceModel(
-                    //         icon: AppIcons.finance,
-                    //         iconBgColor: AppColors.amber,
-                    //         text: AppStrings.financeAnalytics,
-                    //       ),
-                    //       CardFinanceModel(
-                    //         icon: AppIcons.payment,
-                    //         iconBgColor: AppColors.brightBlue,
-                    //         text: AppStrings.payment,
-                    //       ),
-                    //       CardFinanceModel(
-                    //         icon: AppIcons.graph,
-                    //         iconBgColor: AppColors.magenta,
-                    //         text: AppStrings.investment,
-                    //       ),
-                    //     ];
-                    //     return FinancesWidget(
-                    //       financeItems: financeItems,
-                    //       onTap: (index) {
-                    //         debugPrint("Finance Click at index : $index");
-                    //       },
-                    //     );
-                    //   },
-                    // ),
-                    // SizedBox(height: c.sizes.height(context) * 0.02),
 
                     ///
                     TransactionsContent(),

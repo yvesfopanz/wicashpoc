@@ -116,14 +116,7 @@ class AppPrefs {
   }
 
   /// --- PHYSICAL CARDS (LOCAL LIST) ---
-  // static Future<void> savePhysicalCards(List<String> cardsJson) async {
-  //   return await _storage.write(
-  //     key: _AppPrefKeys.physicalCards,
-  //     value: cardsJson.join('|'),
-  //   );
-  // }
   static Future<void> savePhysicalCards(List<String> cardsJson) async {
-    // Use setStringList from SharedPreferencesAsync
     await _prefsAsync.setStringList(_AppPrefKeys._physicalCardsKey, cardsJson);
   }
 
